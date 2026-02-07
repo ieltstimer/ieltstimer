@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Examination Hall</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <div id="left-div">
+            <div id="current-time"></div>
+            <div class="info-block">
+                IELTS TEST<br>
+                <b>Date: </b><span class="bold-red" id="current-date" contenteditable="true"></span><br>
+                <b>Center No.</b> <span class="bold-red" id="center-no" contenteditable="true">CA073</span><br>
+                <span contenteditable="true">GEORGE BROWN COLLEGE IELTS CENTRE</span><br>
+                START: <input type="time" id="start-time-input" class="native-time-input" value=""><br>
+                FINISH: <input type="time" id="finish-time-input" class="native-time-input" value=""><br>
+
+                <div id="time-checkpoints">
+                    <span class="checkpoint-label">40 Mins :</span> <span id="finish-minus-40">--:-- --</span>
+                    <span class="checkpoint-label">20 Mins :</span> <span id="finish-minus-20">--:-- --</span><br>
+                    <span class="checkpoint-label">10 Mins :</span> <span id="finish-minus-10">--:-- --</span>
+                    <span class="checkpoint-label">5 Mins :</span> <span id="finish-minus-5">--:-- --</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="drag-divider"></div>
+
+        <div id="right-div">
+            <div id="exam-progress-container">
+                <div id="exam-progress-bar"></div>
+            </div>
+            <div class="nav-buttons">
+                <button id="btn-home" class="main-nav-btn" onclick="goHome()">Home</button>
+                <button id="btn-listening" class="main-nav-btn" onclick="loadPage('Listening')">Listening</button>
+                <button id="btn-reading" class="main-nav-btn" onclick="loadPage('Reading')">Reading</button>
+                <button id="btn-writing" class="main-nav-btn" onclick="loadPage('Writing')">Writing</button>
+                <button id="btn-dark-mode" onclick="toggleDarkMode()">🌙</button>
+            </div>
+
+            <div id="page-content">
+            </div>
+        </div>
+    </div>
+
+    <audio id="timer-alarm" preload="auto"></audio>
+
+    <div id="alarm-player-overlay" class="hidden">
+        <span id="track-name">Alarm Playing</span>
+        <div class="player-controls">
+            <input type="range" id="seek-bar" value="0" min="0" step="0.1">
+            <span id="current-time-display">0:00</span> / <span id="duration-display">0:00</span>
+            <button id="play-pause-btn">Pause</button>
+            <button id="stop-alarm-btn">Stop</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,713 @@
+/* General Body and Layout Styling */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Left Division Styling */
+/* UPDATED: Changed to a vertical flex layout */
+#left-div {
+    width: calc(40% - 5px);
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    /* Lays items out top-to-bottom */
+    justify-content: center;
+    /* Centers the group vertically */
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* UPDATED: Removed absolute positioning to keep it in the layout flow */
+#current-time {
+    font-size: 3vw;
+    font-weight: bold;
+    margin-bottom: 20px;
+    /* Add some space below the time */
+}
+
+.info-block {
+    font-size: 2.5vw;
+    line-height: 1.8;
+    outline: none;
+}
+
+.bold-red {
+    font-weight: bold;
+    color: #ff4136;
+}
+
+.native-time-input {
+    background-color: #b1c8df;
+    color: rgb(0, 0, 0);
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    padding: 0 5px;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+.native-time-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+#time-checkpoints {
+    margin-top: 20px;
+    font-size: 0.5em;
+    line-height: 1.8;
+    color: #ffffff;
+    font-weight: normal;
+}
+
+.checkpoint-label {
+    font-size: 0.85em;
+    color: #aaa;
+}
+
+#time-checkpoints span {
+    font-weight: normal;
+    color: rgb(92, 89, 89);
+}
+
+/* Right Division Styling */
+#right-div {
+    width: calc(60% - 5px);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.nav-buttons button {
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-buttons button:hover {
+    background-color: #e0e0e0;
+}
+
+.nav-buttons button.active-nav-btn {
+    background-color: #002147;
+    color: white;
+    border-color: #002147;
+}
+
+
+#page-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* --- TEST PAGE STYLES --- */
+.test-page-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column
+}
+
+.timer-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee
+}
+
+.timer-display-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px
+}
+
+#timer-display {
+    font-size: 100px;
+    font-weight: 300;
+    color: #333;
+    letter-spacing: 2px
+}
+
+.font-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+}
+
+.font-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f8f8f8;
+    cursor: pointer
+}
+
+.timer-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.input-row label {
+    font-weight: 500;
+    color: #555
+}
+
+.input-row input {
+    width: 60px;
+    padding: 8px;
+    font-size: 16px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px
+}
+
+.timer-btn {
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    transition: all .2s ease
+}
+
+.timer-btn:hover {
+    background-color: #e8e8e8;
+    border-color: #bbb
+}
+
+.timer-btn.start-btn {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745
+}
+
+.timer-btn.stop-btn {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545
+}
+
+.instructions-section {
+    padding: 20px;
+    font-size: 1.2em;
+    line-height: 1.7;
+    flex-grow: 1;
+    outline: none;
+    cursor: text;
+    overflow-y: auto
+}
+
+.instructions-section h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px
+}
+
+/* --- Slideshow styles --- */
+.slideshow-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px
+}
+
+#slideshow-container {
+    width: 90%;
+    max-width: 800px;
+    position: relative
+}
+
+.slide {
+    width: 100%;
+    display: none
+}
+
+#slideshow-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px
+}
+
+.control-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color .3s
+}
+
+.control-btn:hover {
+    background-color: #e0e0e0
+}
+
+#progress-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.progress-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color .3s
+}
+
+.progress-dot.active {
+    background-color: #007bff
+}
+
+/* Draggable Divider Styling */
+#drag-divider {
+    width: 10px;
+    background-color: #d1d5db;
+    cursor: col-resize;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+#drag-divider:hover,
+#drag-divider:active {
+    background-color: #9ca3af;
+}
+
+
+/* Alarm Player Overlay */
+#alarm-player-overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+}
+
+#alarm-player-overlay.hidden {
+    transform: translateY(100%);
+    display: none;
+    /* simple hide for now */
+}
+
+#alarm-player-overlay:not(.hidden) {
+    display: flex;
+    /* Restore flex display */
+    transform: translateY(0);
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+}
+
+#seek-bar {
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+#alarm-player-overlay button {
+    padding: 5px 15px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #333;
+}
+
+#alarm-player-overlay button:hover {
+    background-color: #fff;
+}
+
+#stop-alarm-btn {
+    background-color: #ff4136;
+    color: white;
+}
+
+#stop-alarm-btn:hover {
+    background-color: #ff766e;
+}
+
+
+/* --- Visual Clarity Enhancements --- */
+
+/* Bigger Date and Center No */
+#current-date {
+    font-size: 1.4em;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+#center-no {
+    font-size: 1.4em;
+    display: inline-block;
+}
+
+
+
+/* Explicit boost for Center info if we target the specific lines in HTML or just general info block tweaks */
+
+
+/* Progress Bar */
+#exam-progress-container {
+    width: 100%;
+    height: 10px;
+    background-color: #eee;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#exam-progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #28a745;
+    transition: width 1s linear;
+}
+
+/* Visual Alerts Animations */
+@keyframes pulse-yellow {
+    0% {
+        background-color: #fff9c4;
+    }
+
+    50% {
+        background-color: #fff176;
+    }
+
+    100% {
+        background-color: #fff9c4;
+    }
+}
+
+@keyframes pulse-red {
+    0% {
+        background-color: #ffcdd2;
+    }
+
+    50% {
+        background-color: #e57373;
+    }
+
+    100% {
+        background-color: #ffcdd2;
+    }
+}
+
+body.alert-yellow,
+body.alert-yellow .app-container {
+    animation: pulse-yellow 2s infinite;
+}
+
+body.alert-red,
+body.alert-red .app-container {
+    animation: pulse-red 1s infinite;
+}
+
+/* --- Dark Mode Styles --- */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+
+
+body.dark-mode #left-div,
+body.dark-mode #right-div {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .nav-buttons button {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+body.dark-mode .nav-buttons button:hover {
+    background-color: #444;
+}
+
+body.dark-mode .nav-buttons button.active-nav-btn {
+    background-color: #90caf9;
+    color: #000;
+}
+
+body.dark-mode .info-block {
+    color: #e0e0e0;
+}
+
+body.dark-mode .native-time-input {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+body.dark-mode .bold-red {
+    color: #ff8a80;
+    /* Lighter red for dark mode */
+}
+
+body.dark-mode #drag-divider {
+    background-color: #444;
+}
+
+body.dark-mode #time-checkpoints,
+body.dark-mode #time-checkpoints span,
+body.dark-mode .checkpoint-label {
+    color: #aaa;
+    /* Improve visibility */
+}
+
+/* Specific overrides for timer inputs in dark mode */
+body.dark-mode .timer-btn {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+body.dark-mode #timer-display {
+    color: #fff;
+}
+
+body.dark-mode .input-row input {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+
+/* --- Responsive Design --- */
+@media screen and (max-width: 768px) {
+    body {
+        overflow: auto;
+        /* Allow scrolling on mobile */
+    }
+
+    .app-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    /* Reset widths and heights for stacked layout */
+    #left-div,
+    #right-div {
+        width: 100% !important;
+        /* Override inline styles from JS resizer */
+        height: auto;
+    }
+
+    #left-div {
+        padding: 10px;
+        order: 1;
+    }
+
+    #right-div {
+        order: 2;
+        padding: 10px;
+    }
+
+    /* Hide the draggable divider on mobile */
+    #drag-divider {
+        display: none !important;
+    }
+
+    /* Adjust font sizes */
+    #current-time {
+        font-size: 8vw;
+        /* Larger relative to width on mobile */
+    }
+
+    .info-block {
+        font-size: 4vw;
+    }
+
+    #current-date {
+        font-size: 1.5em;
+        /* Relative to info-block */
+    }
+
+    /* Adjust Navigation Buttons */
+    .nav-buttons {
+        flex-wrap: wrap;
+    }
+
+    .nav-buttons button {
+        flex: 1 1 40%;
+        /* 2 buttons per row */
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    /* Adjust Timer Display */
+    #timer-display {
+        font-size: 15vw;
+        /* Responsive timer size */
+    }
+
+    .timer-inputs .input-row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Alarm Player Overlay adjustments */
+    .player-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #seek-bar {
+        width: 100%;
+        /* Full width seek bar */
+        order: -1;
+        /* Put seek bar on top */
+        margin-bottom: 10px;
+    }
+}
+
+/* --- Scrollable Panels --- */
+#left-div,
+#right-div {
+    overflow-y: auto;
+    /* Ensure content doesn't get hidden behind absolute positioned elements if any, 
+       though purely flex layout handles this better. */
+    height: 100vh;
+    /* Maintain full height for internal scrolling */
+}
+
+/* Optional: Scrollbar styling for better visibility */
+#left-div::-webkit-scrollbar,
+#right-div::-webkit-scrollbar {
+    width: 8px;
+}
+
+#left-div::-webkit-scrollbar-thumb,
+#right-div::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+.timer-btn.pause-btn {
+    background-color: #ffc107;
+    color: #333;
+    border-color: #ffc107;
+}
+
+.timer-btn.pause-btn:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+
+/* --- UI Refinements --- */
+
+/* Dark Mode Button (Top Right) */
+#btn-dark-mode {
+    position: static;
+    /* Reset absolute positioning */
+    margin-left: auto;
+    /* Push to the right in flex container */
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    /* Override generic button styles if needed */
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+#btn-dark-mode:hover {
+    transform: scale(1.2);
+    background-color: rgba(0, 0, 0, 0.05);
+    /* Subtle hover effect */
+}
+
+/* Pause Button (Round & Small) */
+.timer-btn.pause-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    /* Override padding from general .nav-buttons button if it inherits, 
+       but here it's .timer-btn */
+}
